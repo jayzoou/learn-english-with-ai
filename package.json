@@ -1,0 +1,51 @@
+{
+  "name": "learn-english-with-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:client": "vite --host 127.0.0.1 --port 5174",
+    "dev:server": "node --env-file-if-exists=.env --import tsx --watch server/server.ts",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "tsc -p tsconfig.json && vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "start": "node --env-file-if-exists=.env dist-server/server/server.js",
+    "preview": "vite preview --host 127.0.0.1 --port 4174",
+    "typecheck": "tsc -p tsconfig.json --pretty false && tsc -p tsconfig.server-test.json --noEmit --pretty false",
+    "test": "npm run test:server && npm run test:dev && npm run test:ui",
+    "test:dev": "node --test tests/dev.test.mjs",
+    "test:server": "node --import tsx --test tests/backend/*.test.ts",
+    "test:ui": "node --test tests/dom.test.mjs",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "19.1.2",
+    "react-dom": "19.1.2",
+    "zod": "4.6.7",
+    "@ai-sdk/openai-compatible": "3.0.92",
+    "@hono/node-server": "2.1.8",
+    "ai": "7.0.173",
+    "hono": "4.13.18"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.2.0",
+    "tsx": "4.23.15"
+  },
+  "engines": {
+    "node": ">=22.22.2 <23",
+    "npm": ">=10.9.7 <11"
+  },
+  "packageManager": "npm@10.9.7"
+}

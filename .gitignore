@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+.DS_Store
+*.tsbuildinfo
+dist-server/
+data/*.sqlite
+data/*.sqlite-*
